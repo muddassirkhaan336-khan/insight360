@@ -1,11 +1,11 @@
 # 🧠 Insight360
 
-Personality DNA analyzer built with **Streamlit + Plotly + scikit-learn**.
+Personality analyzer built with **Streamlit + Plotly + scikit-learn**.
 
 **Features**
-- 40 questions in 4 categories (Social Intelligence, Personality Core, Leadership, Growth & Goals) – sliders from 1 to 10 in half-point steps (e.g. 3.5)
+- 40 questions in 4 categories (Social Intelligence, Personality Core, Leadership, Growth & Goals) – sliders from 1 to 10
 - Personality type (16 types), AI confidence gauge, 4-dimension split bars, KPI cards
-- **Personality DNA helix** – every rung is a trait, coloured by Elite / Average / Needs-Improvement level
+- **Trait Profile helix** – every rung is a trait, coloured by Elite / Average / Needs-Improvement level
 - **Top 3 careers** picked from 62 careers, each with the reasons it fits
 - **3 Power-Up Missions** – daily habit, weekly challenge and badge for your 3 weakest traits
 - Downloadable report (.txt) and scores (.csv), one-click **New person / Reset**
