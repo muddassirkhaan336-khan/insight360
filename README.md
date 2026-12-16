@@ -5,9 +5,9 @@ Personality analyzer built with **Streamlit + Plotly + scikit-learn**.
 **Features**
 - 40 questions in 4 categories (Social Intelligence, Personality Core, Leadership, Growth & Goals) – sliders from 1 to 10
 - Personality type (16 types), AI confidence gauge, 4-dimension split bars, KPI cards
-- **Trait Profile helix** – every rung is a trait, coloured by Elite / Average / Needs-Improvement level
+- **Personality Profile rings** – one progress ring per quality, coloured by Elite / Average / Needs-Improvement level
 - **Top 3 careers** picked from 62 careers, each with the reasons it fits
-- **3 Power-Up Missions** – daily habit, weekly challenge and badge for your 3 weakest traits
+- **3 Power-Up Missions** – daily habit, weekly challenge and badge for your 3 weakest qualities
 - Downloadable report (.txt) and scores (.csv), one-click **New person / Reset**
 - 🤖 **AI Text Analyzer** – ML model (TF-IDF + 32 engineered features, trained on 8,675 users) predicts type from your writing
 - Animations: gradient title, pop-in type letters, growing bars, progress sequence, balloons
