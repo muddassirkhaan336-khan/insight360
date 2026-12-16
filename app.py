@@ -2,6 +2,7 @@
 # 🧠 Insight360 – Personality Analyzer
 # ==================================================
 import datetime
+import math
 import os
 import time
 
@@ -104,28 +105,44 @@ div[data-testid="stSlider"] label p{font-size:1rem !important;font-weight:600 !i
 [data-testid="stTabs"] [data-testid="stTabs"] [data-testid="stTab"]{padding:6px 9px !important;}
 [data-testid="stTabs"] [data-testid="stTabs"] [data-testid="stTab"] p{font-size:.84rem !important;font-weight:600 !important;}
 
-/* ---------- SLIDER (1 to 10, half points allowed) ---------- */
+/* ---------- NEON SLIDER (1 to 10, half points allowed) ---------- */
 [data-testid="stSlider"] [role="group"]{padding-top:30px;}
 [data-testid="stSlider"] [data-orientation="horizontal"][style] > div:first-child{
-  height:8px !important;border-radius:8px !important;
-  background-image:linear-gradient(90deg,#7f5539 0%,#b08968 25%,#e9c46a 50%,#74c69d 75%,#2d6a4f 100%) !important;
-  box-shadow:inset 0 1px 3px rgba(0,0,0,.45);}
+  position:relative;overflow:visible !important;height:8px !important;border-radius:8px !important;
+  background-image:none !important;background-color:#16302c !important;box-shadow:inset 0 1px 3px rgba(0,0,0,.6);}
+[data-testid="stSlider"] [data-orientation="horizontal"][style] > div:first-child::before{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:0;border-radius:8px;
+  background:linear-gradient(90deg,#00b894,#1de9b6);box-shadow:0 0 6px #1de9b6,0 0 16px rgba(29,233,182,.65);transition:width .12s ease;}
 [data-testid="stSlider"] [data-orientation="horizontal"][style] > div:nth-child(2){
-  width:22px !important;height:22px !important;box-sizing:border-box;background:#ffffff !important;border:5px solid #2d6a4f !important;
-  box-shadow:0 0 0 4px rgba(82,183,136,.25),0 3px 8px rgba(0,0,0,.5) !important;transition:transform .15s,box-shadow .15s;cursor:grab;}
-[data-testid="stSlider"] [data-orientation="horizontal"][style] > div:nth-child(2):hover{transform:translate(-50%,-50%) scale(1.12) !important;
-  box-shadow:0 0 0 6px rgba(233,196,106,.3),0 3px 8px rgba(0,0,0,.5) !important;}
+  width:20px !important;height:20px !important;box-sizing:border-box;background:#ffffff !important;border:none !important;
+  box-shadow:0 0 0 3px rgba(29,233,182,.45),0 0 14px #1de9b6 !important;transition:transform .15s,box-shadow .15s;cursor:grab;}
+[data-testid="stSlider"] [data-orientation="horizontal"][style] > div:nth-child(2):hover{transform:translate(-50%,-50%) scale(1.15) !important;
+  box-shadow:0 0 0 5px rgba(29,233,182,.4),0 0 20px #1de9b6 !important;}
 [data-testid="stSliderThumbValue"]{top:-34px !important;left:50% !important;transform:translateX(-50%) !important;bottom:auto !important;
-  background:linear-gradient(135deg,#2d6a4f,#52b788);border-radius:10px;padding:1px 10px;box-shadow:0 3px 8px rgba(0,0,0,.35);white-space:nowrap;}
+  background:rgba(29,233,182,.10);border:1px solid #1de9b6;border-radius:10px;padding:1px 11px;box-shadow:0 0 10px rgba(29,233,182,.45);white-space:nowrap;}
 [data-testid="stSliderThumbValue"] p{font-size:.9rem !important;font-weight:700 !important;color:#ffffff !important;margin:0 !important;}
 [data-testid="stSliderTickBar"]{display:none !important;}
 [data-testid="stSlider"]::after{content:"1 2 3 4 5 6 7 8 9 10";display:block;text-align:justify;text-align-last:justify;
-  padding:4px 0 8px 1px;font-size:.78rem;font-weight:600;color:#9aa9a0;}
+  padding:4px 0 8px 1px;font-size:.78rem;font-weight:600;color:#7f918c;}
 </style>
 
 
 
 """, unsafe_allow_html=True)
+
+def _slider_fill_css():
+    """Neon fill that follows the handle - pure CSS, works in any theme.
+    The handle's inline style (left: xx%) is matched for each of the 19 possible values (1.0 ... 10.0 in 0.5 steps)."""
+    rules = []
+    for i in range(19):
+        pct = i / 18 * 100
+        full = f"{pct:.4f}".rstrip("0").rstrip(".") + "%"
+        key = "0%" if i == 0 else "50%" if i == 9 else "100%" if i == 18 else f"{math.floor(pct * 100) / 100:.2f}"
+        rules.append('[data-testid="stSlider"] [data-orientation="horizontal"][style]:has(> div[style*="left: %s"]) > div:first-child::before{width:%s;}' % (key, full))
+    return "\n".join(rules)
+
+
+st.markdown(f"<style>{_slider_fill_css()}</style>", unsafe_allow_html=True)
 
 st.markdown('<h1 class="main-title"><span class="brain">🧠</span> Insight360</h1>', unsafe_allow_html=True)
 st.markdown('<p class="sub-title">Discover your personality · AI confidence · Career match · Growth missions</p>',
