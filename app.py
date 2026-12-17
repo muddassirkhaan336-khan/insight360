@@ -124,6 +124,24 @@ div[data-testid="stSlider"] label p{font-size:1rem !important;font-weight:600 !i
 [data-testid="stSliderTickBar"]{display:none !important;}
 [data-testid="stSlider"]::after{content:"1 2 3 4 5 6 7 8 9 10";display:block;text-align:justify;text-align-last:justify;
   padding:4px 0 8px 1px;font-size:.78rem;font-weight:600;color:#7f918c;}
+
+/* ---------- COMPACT: 5-6 sliders visible per screen ---------- */
+.block-container{padding-top:2.2rem !important;}
+.main-title{font-size:2.5rem !important;}
+.sub-title{margin-bottom:.3rem !important;font-size:.9rem !important;}
+[data-testid="stTabs"] [data-testid="stVerticalBlock"]{gap:.4rem !important;}
+div[data-testid="stSlider"]{padding:4px 14px 0 !important;margin-bottom:0 !important;border-left-width:4px !important;border-radius:10px !important;box-shadow:none !important;}
+div[data-testid="stSlider"]:hover{transform:none !important;}
+div[data-testid="stSlider"] label{min-height:0 !important;margin:0 !important;padding:0 !important;}
+div[data-testid="stSlider"] label p{font-size:.86rem !important;line-height:1.25 !important;}
+[data-testid="stSlider"] [role="group"]{padding-top:20px !important;padding-bottom:0 !important;}
+[data-testid="stSlider"] [data-orientation="horizontal"][style]{height:22px !important;padding-top:8px !important;padding-bottom:8px !important;}
+[data-testid="stSlider"] [data-orientation="horizontal"][style] > div:first-child{height:6px !important;border-radius:6px !important;}
+[data-testid="stSlider"] [data-orientation="horizontal"][style] > div:first-child::before{border-radius:6px;box-shadow:0 0 5px #1de9b6,0 0 12px rgba(29,233,182,.6);}
+[data-testid="stSlider"] [data-orientation="horizontal"][style] > div:nth-child(2){width:15px !important;height:15px !important;box-shadow:0 0 0 2px rgba(29,233,182,.45),0 0 10px #1de9b6 !important;}
+[data-testid="stSliderThumbValue"]{top:-25px !important;padding:0 8px !important;border-radius:8px !important;}
+[data-testid="stSliderThumbValue"] p{font-size:.76rem !important;}
+[data-testid="stSlider"]::after{padding:0 0 3px 1px !important;font-size:.64rem !important;}
 </style>
 
 
